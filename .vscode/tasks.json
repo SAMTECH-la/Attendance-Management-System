@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Attendance: Backend",
+      "type": "shell",
+      "command": "C:\\Users\\Samarth Kurdukar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": ["--watch", "src/server.js"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "attendance", "reveal": "always" }
+    },
+    {
+      "label": "Attendance: Frontend",
+      "type": "shell",
+      "command": "C:\\Users\\Samarth Kurdukar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "attendance", "reveal": "always" }
+    },
+    {
+      "label": "Attendance: Run Project",
+      "dependsOn": ["Attendance: Backend", "Attendance: Frontend"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}

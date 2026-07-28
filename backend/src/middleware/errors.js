@@ -1,0 +1,2 @@
+export const notFound=(req,res)=>res.status(404).json({message:`Route ${req.method} ${req.path} not found`});
+export const errorHandler=(err,_req,res,_next)=>{const status=err.status||(err.code==='ER_DUP_ENTRY'?409:500);const message=err.code==='ER_DUP_ENTRY'?'That record already exists':err.message||'Internal server error';if(process.env.NODE_ENV!=='production'&&status===500)console.error(err);res.status(status).json({message})};

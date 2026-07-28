@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+dist/
+.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.log
+php-app-env.php
