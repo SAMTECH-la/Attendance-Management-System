@@ -89,17 +89,41 @@ CREATE TABLE IF NOT EXISTS user_departments (
   CONSTRAINT fk_scope_department FOREIGN KEY(class_id) REFERENCES classes(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS intern_sequences (
+  sequence_name VARCHAR(40) PRIMARY KEY,
+  last_number INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS settings (
+  `key` VARCHAR(80) PRIMARY KEY,
+  `value` VARCHAR(255) NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+INSERT INTO settings(`key`,`value`) VALUES
+('company_name','Acme Corporation'),
+('shift_start','10:00'),
+('shift_end','14:00')
+ON DUPLICATE KEY UPDATE `value`=VALUES(`value`);
+
 INSERT INTO classes(class_name,section,teacher_id,subjects)
-VALUES ('Engineering','Product',NULL,'Software Development, Quality Assurance')
+VALUES ('Front End','Development',NULL,'HTML, CSS, JavaScript, Responsive Design')
 ON DUPLICATE KEY UPDATE teacher_id=VALUES(teacher_id),subjects=VALUES(subjects);
 
 INSERT INTO classes(class_name,section,teacher_id,subjects)
-VALUES ('Operations','Administration',NULL,'Human Resources, Finance, Facilities')
+VALUES ('Backend','Development',NULL,'PHP, MySQL, APIs, Application Security')
+ON DUPLICATE KEY UPDATE teacher_id=VALUES(teacher_id),subjects=VALUES(subjects);
+
+INSERT INTO classes(class_name,section,teacher_id,subjects)
+VALUES ('UI/UX','Design',NULL,'User Research, Wireframes, Prototyping, Visual Design')
 ON DUPLICATE KEY UPDATE teacher_id=VALUES(teacher_id),subjects=VALUES(subjects);
 
 INSERT INTO students(student_id,roll_no,name,gender,class_id,batch,mobile,parent_name,parent_mobile,email,status)
-SELECT 'INT-0001','001','Aarav Sharma','male',c.id,'Summer 2026 Internship','9876543210','Intern Mentor','9876500001','aarav@company.test','active' FROM classes c WHERE c.class_name='Engineering' AND c.section='Product'
+SELECT 'INT-0001','001','Aarav Sharma','male',c.id,'Summer 2026 Internship','9876543210','Intern Mentor','9876500001','aarav@company.test','active' FROM classes c WHERE c.class_name='Front End' AND c.section='Development'
 ON DUPLICATE KEY UPDATE name=VALUES(name),class_id=VALUES(class_id),status='active';
 INSERT INTO students(student_id,roll_no,name,gender,class_id,batch,mobile,parent_name,parent_mobile,email,status)
-SELECT 'INT-0002','002','Diya Patel','female',c.id,'Summer 2026 Internship','9876543211','Intern Mentor','9876500001','diya@company.test','active' FROM classes c WHERE c.class_name='Engineering' AND c.section='Product'
+SELECT 'INT-0002','002','Diya Patel','female',c.id,'Summer 2026 Internship','9876543211','Intern Mentor','9876500001','diya@company.test','active' FROM classes c WHERE c.class_name='Front End' AND c.section='Development'
 ON DUPLICATE KEY UPDATE name=VALUES(name),class_id=VALUES(class_id),status='active';
+
+INSERT INTO intern_sequences(sequence_name,last_number) VALUES('intern',2)
+ON DUPLICATE KEY UPDATE last_number=GREATEST(last_number,VALUES(last_number));
